@@ -1,0 +1,5 @@
+# LF everywhere (gradlew must stay LF); Windows batch files keep CRLF
+* text=auto eol=lf
+*.bat text eol=crlf
+*.jar binary
+*.png binary

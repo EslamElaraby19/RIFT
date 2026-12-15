@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Navigation -->
+    <string name="tab_coach">المدرب</string>
+    <string name="tab_tiers">التصنيف</string>
+    <string name="tab_champions">الأبطال</string>
+    <string name="tab_items">الأدوات</string>
+    <string name="tab_patch">التحديث</string>
+    <string name="tab_counters">الكاونترز</string>
+    <string name="settings">الإعدادات</string>
+
+    <!-- Lanes -->
+    <string name="lane_baron">بارون</string>
+    <string name="lane_jungle">جانجل</string>
+    <string name="lane_mid">ميد</string>
+    <string name="lane_dragon">دراجون</string>
+    <string name="lane_support">سبورت</string>
+    <string name="all">الكل</string>
+
+    <!-- Coach -->
+    <string name="bubble_on">الفقاعة شغالة</string>
+    <string name="bubble_off">الفقاعة مقفولة</string>
+    <string name="bubble_on_title">دوس على العلامة العايمة في شاشة اختيار الأبطال.</string>
+    <string name="bubble_off_title">كاونتر بيك فوق اللعبة.</string>
+    <string name="start_bubble">شغّل الفقاعة</string>
+    <string name="stop_bubble">اقفل الفقاعة</string>
+    <string name="add_enemy">ضيف بطل من الخصم</string>
+    <string name="enemy_team_full">فريق الخصم كامل</string>
+    <string name="clear_search">امسح البحث</string>
+    <string name="remove_x">شيل %1$s</string>
+    <string name="scan_screenshot">اقرا أسامي الخصم من سكرينشوت</string>
+    <string name="counter_hint">ضيف أبطال الخصم اللي شايفهم في اختيار الأبطال، أو اعمل سكان لسكرينشوت. الاقتراحات بتتحدث مع كل بطل تضيفه.</string>
+    <string name="best_picks_for">أحسن اختيارات لـ %1$s</string>
+    <string name="no_counters_listed">WildRiftFire مش كاتب كاونترز للأبطال دول.</string>
+    <string name="pick_counters">بيكاونتر %1$s</string>
+    <string name="pick_plays_lane">بيلعب %1$s</string>
+    <string name="win_rate">%1$.1f%% فوز</string>
+    <string name="guide_failed">%1$s: %2$s</string>
+    <string name="sync_failed_wrf">مقدرتش أوصل لـ WildRiftFire: %1$s</string>
+
+    <!-- Scan -->
+    <string name="scan_reading">بقرا الأسامي…</string>
+    <string name="scan_found_enemies">لقيت الخصم: %1$s</string>
+    <string name="scan_found_both">لقيت الخصم: %1$s · فريقك: %2$s</string>
+    <string name="scan_only_allies">لقيت فريقك بس (%1$s). ضيف الخصم بالكتابة.</string>
+    <string name="scan_nothing">مفيش أسامي أبطال على الشاشة دي. ضيف الخصم بالكتابة.</string>
+    <string name="scan_failed">مقدرتش أقرا الشاشة: %1$s</string>
+    <string name="scan_no_frame">الشاشة متغيرتش فمفيش صورة وصلت. جرّب تاني.</string>
+    <string name="scan_capture_off">مشاركة الشاشة مقفولة. اقفل الفقاعة وشغّلها تاني ووافق عليها.</string>
+
+    <!-- Tiers -->
+    <string name="tier_list">التير ليست</string>
+    <string name="tier_list_subtitle">من WildRiftFire للباتش الحالي. الأسهم بتبين الأبطال اللي اتحركوا في الباتش ده.</string>
+    <string name="loading_tiers">بحمّل التير ليست من WildRiftFire…</string>
+    <string name="moved_up">طلع</string>
+    <string name="moved_down">نزل</string>
+
+    <!-- Champions -->
+    <string name="search_champions">دوّر في %1$d بطل</string>
+    <string name="grid_size">حجم الأبطال: %1$d في الصف</string>
+    <string name="loading_champions">بحمّل الأبطال من WildRiftFire…</string>
+    <string name="tier_x">تير %1$s</string>
+    <string name="percent">%1$.1f%%</string>
+    <string name="win_pick_ban">فوز · %1$.1f%% اختيار · %2$.1f%% بان</string>
+    <string name="guide_load_failed">مقدرتش أحمّل الجايد: %1$s</string>
+    <string name="open_full_guide">افتح الجايد كامل على WildRiftFire</string>
+    <string name="item_build">البيلد</string>
+    <string name="spells_and_runes">السبيلز والرونز</string>
+    <string name="skill_order">ترتيب السكيلز</string>
+    <string name="situational_items">أدوات حسب الموقف</string>
+    <string name="countered_by">بيتكاونتر من</string>
+    <string name="good_with">بيمشي مع</string>
+    <string name="build_starting">أداة البداية</string>
+    <string name="build_core">الأدوات الأساسية</string>
+    <string name="build_boots">البوتس</string>
+    <string name="build_final">البيلد النهائي</string>
+    <string name="build_spells">السبيلز</string>
+    <string name="build_runes">الرونز</string>
+
+    <!-- Items -->
+    <string name="search_items">دوّر في %1$d أداة</string>
+    <string name="loading_items">بحمّل الأدوات من WildRiftFire…</string>
+
+    <!-- Patch -->
+    <string name="patch">الباتش</string>
+    <string name="patch_x">باتش %1$s</string>
+    <string name="not_synced">لسه متحدّثش</string>
+    <string name="updated_just_now">اتحدّث دلوقتي</string>
+    <string name="updated_x">اتحدّث %1$s</string>
+    <string name="refresh_data">حدّث البيانات</string>
+    <string name="refresh_failed">التحديث فشل: %1$s</string>
+    <string name="patch_subtitle">الباتش نوتس الرسمية من wildrift.leagueoflegends.com. صفحة كل بطل فيها آخر بيلد وكاونترز من WildRiftFire.</string>
+    <string name="patch_empty">دوس تحديث عشان تحمّل آخر باتش نوتس.</string>
+
+    <!-- Settings -->
+    <string name="appearance">الشكل</string>
+    <string name="theme_system">النظام</string>
+    <string name="theme_light">فاتح</string>
+    <string name="theme_dark">غامق</string>
+    <string name="palette_auto">تلقائي</string>
+    <string name="x_theme">ثيم %1$s</string>
+    <string name="amoled_black">أسود AMOLED</string>
+    <string name="amoled_black_sub">خلفية سودا خالص في الوضع الغامق</string>
+    <string name="language">اللغة</string>
+    <string name="data_source">مصدر البيانات</string>
+    <string name="source_note">البيلدز والكاونترز والأدوات والتير ونسب الفوز من WildRiftFire.com. ‏RIFT مش تابع لـ WildRiftFire ولا MOBAFire ولا Riot Games.</string>
+    <string name="riot_note">الباتش نوتس من wildrift.leagueoflegends.com. كل أسامي وصور اللعبة ملك Riot Games.</string>
+    <string name="visit_wildriftfire">زور WildRiftFire.com</string>
+    <string name="about_line">RIFT %1$s · صنع إسلام العربي</string>
+
+    <!-- Bubble -->
+    <string name="bubble_description">RIFT: كاونتر بيك</string>
+    <string name="drag_to_move">اسحب عشان تحرّك</string>
+    <string name="close_panel">اقفل اللوحة</string>
+    <string name="bubble_channel">فقاعة RIFT</string>
+    <string name="bubble_notification_title">RIFT جاهز</string>
+    <string name="bubble_notification_text">دوس على علامة RIFT العايمة في اختيار الأبطال</string>
+    <string name="stop">إيقاف</string>
+</resources>

@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Brand and proper names: the same in every language. -->
+    <string name="app_name" translatable="false">RIFT</string>
+    <string name="palette_hextech" translatable="false">Hextech</string>
+    <string name="palette_rift" translatable="false">Rift</string>
+    <string name="palette_void" translatable="false">Void</string>
+    <string name="palette_blood" translatable="false">Blood</string>
+    <string name="palette_jade" translatable="false">Jade</string>
+    <string name="palette_frost" translatable="false">Frost</string>
+    <!-- Language names are written in their own language so anyone can find theirs. -->
+    <string name="lang_english" translatable="false">English</string>
+    <string name="lang_arabic" translatable="false">العربية</string>
+
+    <!-- Navigation -->
+    <string name="tab_coach">Coach</string>
+    <string name="tab_tiers">Tiers</string>
+    <string name="tab_champions">Champions</string>
+    <string name="tab_items">Items</string>
+    <string name="tab_patch">Patch</string>
+    <string name="tab_counters">Counters</string>
+    <string name="settings">Settings</string>
+
+    <!-- Lanes -->
+    <string name="lane_baron">Baron</string>
+    <string name="lane_jungle">Jungle</string>
+    <string name="lane_mid">Mid</string>
+    <string name="lane_dragon">Dragon</string>
+    <string name="lane_support">Support</string>
+    <string name="all">All</string>
+
+    <!-- Coach -->
+    <string name="bubble_on">Bubble is on</string>
+    <string name="bubble_off">Bubble is off</string>
+    <string name="bubble_on_title">Tap the floating mark in champion select.</string>
+    <string name="bubble_off_title">Counter picks over your game.</string>
+    <string name="start_bubble">Start bubble</string>
+    <string name="stop_bubble">Stop bubble</string>
+    <string name="add_enemy">Add an enemy</string>
+    <string name="enemy_team_full">Enemy team is full</string>
+    <string name="clear_search">Clear search</string>
+    <string name="remove_x">Remove %1$s</string>
+    <string name="scan_screenshot">Read enemy names from a screenshot</string>
+    <string name="counter_hint">Add the enemies you see in champion select, or scan a screenshot. Picks update as you add them.</string>
+    <string name="best_picks_for">Best picks for %1$s</string>
+    <string name="no_counters_listed">WildRiftFire lists no counters for these champions.</string>
+    <string name="pick_counters">Counters %1$s</string>
+    <string name="pick_plays_lane">plays %1$s</string>
+    <string name="win_rate">%1$.1f%% win</string>
+    <string name="guide_failed">%1$s: %2$s</string>
+    <string name="sync_failed_wrf">Couldn\'t reach WildRiftFire: %1$s</string>
+
+    <!-- Scan -->
+    <string name="scan_reading">Reading names…</string>
+    <string name="scan_found_enemies">Read enemies: %1$s</string>
+    <string name="scan_found_both">Read enemies: %1$s · your team: %2$s</string>
+    <string name="scan_only_allies">Only found your team (%1$s). Add the enemies by typing.</string>
+    <string name="scan_nothing">No champion names found on that screen. Add the enemies by typing.</string>
+    <string name="scan_failed">Couldn\'t read the screen: %1$s</string>
+    <string name="scan_no_frame">The screen didn\'t change, so no frame came through. Try again.</string>
+    <string name="scan_capture_off">Screen sharing is off. Stop and start the bubble again and allow it.</string>
+
+    <!-- Tiers -->
+    <string name="tier_list">Tier list</string>
+    <string name="tier_list_subtitle">By WildRiftFire for the current patch. Arrows show champions that moved this patch.</string>
+    <string name="loading_tiers">Loading the tier list from WildRiftFire…</string>
+    <string name="moved_up">Moved up</string>
+    <string name="moved_down">Moved down</string>
+
+    <!-- Champions -->
+    <string name="search_champions">Search %1$d champions</string>
+    <string name="grid_size">Champion size: %1$d per row</string>
+    <string name="loading_champions">Loading champions from WildRiftFire…</string>
+    <string name="tier_x">Tier %1$s</string>
+    <string name="percent">%1$.1f%%</string>
+    <string name="win_pick_ban">win · %1$.1f%% pick · %2$.1f%% ban</string>
+    <string name="guide_load_failed">Couldn\'t load the guide: %1$s</string>
+    <string name="open_full_guide">Open full guide on WildRiftFire</string>
+    <string name="item_build">Item build</string>
+    <string name="spells_and_runes">Spells &amp; runes</string>
+    <string name="skill_order">Skill order</string>
+    <string name="situational_items">Situational items</string>
+    <string name="countered_by">Countered by</string>
+    <string name="good_with">Good with</string>
+    <string name="build_starting">Starting item</string>
+    <string name="build_core">Core items</string>
+    <string name="build_boots">Boots</string>
+    <string name="build_final">Final build</string>
+    <string name="build_spells">Summoner spells</string>
+    <string name="build_runes">Runes</string>
+
+    <!-- Items -->
+    <string name="search_items">Search %1$d items</string>
+    <string name="loading_items">Loading items from WildRiftFire…</string>
+
+    <!-- Patch -->
+    <string name="patch">Patch</string>
+    <string name="patch_x">Patch %1$s</string>
+    <string name="not_synced">Not synced yet</string>
+    <string name="updated_just_now">Updated just now</string>
+    <string name="updated_x">Updated %1$s</string>
+    <string name="refresh_data">Refresh data</string>
+    <string name="refresh_failed">Refresh failed: %1$s</string>
+    <string name="patch_subtitle">Official patch notes from wildrift.leagueoflegends.com. Champion pages show each champion\'s latest build and counters from WildRiftFire.</string>
+    <string name="patch_empty">Tap refresh to load the latest patch notes.</string>
+
+    <!-- Settings -->
+    <string name="appearance">Appearance</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="palette_auto">Auto</string>
+    <string name="x_theme">%1$s theme</string>
+    <string name="amoled_black">AMOLED black</string>
+    <string name="amoled_black_sub">Pure black backgrounds in dark mode</string>
+    <string name="language">Language</string>
+    <string name="data_source">Data source</string>
+    <string name="source_note">Builds, counters, items, tiers and win rates come from WildRiftFire.com. RIFT is not affiliated with WildRiftFire, MOBAFire or Riot Games.</string>
+    <string name="riot_note">Patch notes come from wildrift.leagueoflegends.com. All game names and art belong to Riot Games.</string>
+    <string name="visit_wildriftfire">Visit WildRiftFire.com</string>
+    <string name="about_line">RIFT %1$s · Made by Eslam Elaraby</string>
+
+    <!-- Bubble -->
+    <string name="bubble_description">RIFT: counter picks</string>
+    <string name="drag_to_move">Drag to move</string>
+    <string name="close_panel">Close panel</string>
+    <string name="bubble_channel">RIFT bubble</string>
+    <string name="bubble_notification_title">RIFT is ready</string>
+    <string name="bubble_notification_text">Tap the floating RIFT mark in champion select</string>
+    <string name="stop">Stop</string>
+</resources>

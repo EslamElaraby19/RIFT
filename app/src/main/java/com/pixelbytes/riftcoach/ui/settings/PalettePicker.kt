@@ -1,0 +1,74 @@
+package com.pixelbytes.riftcoach.ui.settings
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Check
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import com.pixelbytes.riftcoach.R
+import com.pixelbytes.riftcoach.ui.theme.Palettes
+import com.pixelbytes.riftcoach.ui.theme.ThemeState
+import com.pixelbytes.riftcoach.ui.theme.WALLPAPER
+import com.pixelbytes.riftcoach.ui.theme.isDark
+
+/** One swatch per accent plus a rainbow "Auto" swatch for wallpaper colours. */
+@Composable
+internal fun PalettePicker(theme: ThemeState, onTheme: (ThemeState) -> Unit) {
+    val dark = isDark(theme)
+    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+        Palettes.forEachIndexed { i, p ->
+            Swatch(if (dark) p.dark else p.light, stringResource(p.name), theme.palette == i) { onTheme(theme.copy(palette = i)) }
+        }
+        Swatch(null, stringResource(R.string.palette_auto), theme.palette == WALLPAPER) { onTheme(theme.copy(palette = WALLPAPER)) }
+    }
+}
+
+@Composable
+private fun Swatch(color: Color?, name: String, selected: Boolean, onClick: () -> Unit) {
+    val cs = MaterialTheme.colorScheme
+    val description = stringResource(R.string.x_theme, name)
+    Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.width(44.dp)) {
+        Box(
+            Modifier.size(44.dp).clip(CircleShape)
+                .border(2.dp, if (selected) cs.onSurface else Color.Transparent, CircleShape)
+                .padding(4.dp).clip(CircleShape)
+                .background(color?.let { Brush.linearGradient(listOf(it, it)) } ?: Brush.sweepGradient(RAINBOW))
+                .clickable(role = Role.RadioButton, onClick = onClick)
+                .semantics {
+                    contentDescription = description
+                    this.selected = selected
+                },
+            contentAlignment = Alignment.Center,
+        ) {
+            if (selected) Icon(Icons.Outlined.Check, null, Modifier.size(18.dp), tint = if (color == null) Color.White else cs.onPrimary)
+        }
+        Text(name, style = MaterialTheme.typography.labelSmall, color = cs.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Clip)
+    }
+}
+
+private val RAINBOW = listOf(Color(0xFFF87171), Color(0xFFFBBF24), Color(0xFF34D399), Color(0xFF60A5FA), Color(0xFFA78BFA), Color(0xFFF87171))
