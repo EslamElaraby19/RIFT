@@ -3,20 +3,18 @@ package com.pixelbytes.riftcoach.ui.theme
 import android.content.Context
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.ColorScheme
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.sp
 import com.pixelbytes.riftcoach.data.settings.ThemeMode
 
 /** What the user picked in Settings > Appearance. */
@@ -30,10 +28,10 @@ fun isDark(t: ThemeState) = when (t.mode) {
 }
 
 @Composable
-fun RiftTheme(t: ThemeState, content: @Composable () -> Unit) = MaterialTheme(colorScheme = scheme(t), content = content)
-
-/** Wordmark in a serif with wide tracking, a nod to the game's titling without copying its font. */
-val Wordmark = TextStyle(fontFamily = FontFamily.Serif, fontWeight = FontWeight.Bold, fontSize = 26.sp, letterSpacing = 8.sp)
+fun RiftTheme(t: ThemeState, content: @Composable () -> Unit) = MaterialTheme(colorScheme = scheme(t), typography = RiftTypography) {
+    // Bare Text() calls pick up the theme's body face instead of the platform default.
+    CompositionLocalProvider(LocalTextStyle provides MaterialTheme.typography.bodyLarge, content = content)
+}
 
 /** Text on top of any tier or accent fill; these fills are always light enough for dark text. */
 val OnAccent = Color(0xFF14110A)

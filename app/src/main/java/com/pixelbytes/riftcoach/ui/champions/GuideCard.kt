@@ -1,5 +1,6 @@
 package com.pixelbytes.riftcoach.ui.champions
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -13,6 +14,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
@@ -42,14 +44,22 @@ internal val SPELL_HEADINGS = listOf("Summoner Spells", "Runes")
 
 /** A titled card on the champion sheet. */
 @Composable
-internal fun GuideCard(title: String, content: @Composable ColumnScope.() -> Unit) = Surface(
-    shape = RoundedCornerShape(20.dp),
-    color = MaterialTheme.colorScheme.surfaceContainer,
-    modifier = Modifier.fillMaxWidth(),
-) {
-    Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Text(title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
-        content()
+internal fun GuideCard(title: String, content: @Composable ColumnScope.() -> Unit) {
+    val cs = MaterialTheme.colorScheme
+    Surface(
+        shape = RoundedCornerShape(22.dp),
+        color = cs.surfaceContainer,
+        border = BorderStroke(1.dp, cs.outlineVariant.copy(alpha = 0.55f)),
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Box(Modifier.size(width = 4.dp, height = 16.dp).clip(RoundedCornerShape(2.dp)).background(cs.primary))
+                Spacer(Modifier.width(9.dp))
+                Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+            }
+            content()
+        }
     }
 }
 
@@ -64,7 +74,7 @@ internal fun IconStrip(section: BuildSection) = Column(verticalArrangement = Arr
                 GameIcon(e.icon, 44.dp)
                 Text(
                     e.name,
-                    style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp, lineHeight = 12.sp),
+                    style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp, lineHeight = 13.sp),
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                     textAlign = TextAlign.Center,
@@ -105,10 +115,11 @@ internal fun SkillGrid(rows: List<SkillRow>) {
     }
 }
 
-/** Champions (counters or synergies) as tappable icons with their lane. */
+/** Champions (counters or synergies) as tappable icons with their lane; wraps when there are many. */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun PickStrip(picks: List<Pick>, bySlug: Map<String, Champion>, onOpen: (Champion) -> Unit) =
-    Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         picks.forEach { p ->
             val c = bySlug[p.slug]
             Column(

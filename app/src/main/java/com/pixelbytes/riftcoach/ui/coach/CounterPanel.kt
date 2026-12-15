@@ -1,5 +1,6 @@
 package com.pixelbytes.riftcoach.ui.coach
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -17,12 +18,16 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.DocumentScanner
+import androidx.compose.material.icons.outlined.ErrorOutline
+import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.PersonAdd
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.InputChip
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -54,8 +59,9 @@ fun CounterPanel(
     onScan: (() -> Unit)?,
     onOpen: ((Champion) -> Unit)?,
 ) {
+    val cs = MaterialTheme.colorScheme
     val bySlug = remember(champions) { champions.associateBy { it.slug } }
-    Column(verticalArrangement = Arrangement.spacedBy(if (compact) 8.dp else 14.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(if (compact) 8.dp else 12.dp)) {
         // Search first: in the bubble it must stay above the keyboard.
         Row(verticalAlignment = Alignment.CenterVertically) {
             SearchField(
@@ -68,16 +74,45 @@ fun CounterPanel(
             )
             if (onScan != null) {
                 Spacer(Modifier.width(8.dp))
-                FilledTonalIconButton(onScan, Modifier.size(52.dp)) {
+                FilledTonalIconButton(
+                    onScan,
+                    Modifier.size(52.dp),
+                    shape = RoundedCornerShape(16.dp),
+                    colors = IconButtonDefaults.filledTonalIconButtonColors(
+                        containerColor = cs.primaryContainer,
+                        contentColor = cs.onPrimaryContainer,
+                    ),
+                ) {
                     Icon(Icons.Outlined.DocumentScanner, stringResource(R.string.scan_screenshot))
                 }
             }
         }
-        scanStatusText(state.scan, bySlug)?.let { Hint(it, error = state.scan is ScanStatus.Failed) }
+        scanStatusText(state.scan, bySlug)?.let { ScanNote(it, failed = state.scan is ScanStatus.Failed) }
         Matches(state, champions)
         EnemyChips(state, bySlug)
         LanePicker(state.lane, state::selectLane, small = compact)
         Results(state, champions, bySlug, compact, onOpen)
+    }
+}
+
+@Composable
+private fun ScanNote(text: String, failed: Boolean) {
+    val cs = MaterialTheme.colorScheme
+    Surface(
+        shape = RoundedCornerShape(14.dp),
+        color = if (failed) cs.errorContainer.copy(alpha = 0.32f) else cs.surfaceContainerHigh,
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Row(Modifier.padding(horizontal = 12.dp, vertical = 9.dp), verticalAlignment = Alignment.CenterVertically) {
+            Icon(
+                if (failed) Icons.Outlined.ErrorOutline else Icons.Outlined.Info,
+                null,
+                Modifier.size(16.dp),
+                tint = if (failed) cs.error else cs.primary,
+            )
+            Spacer(Modifier.width(8.dp))
+            Text(text, style = MaterialTheme.typography.bodySmall, color = if (failed) cs.error else cs.onSurfaceVariant)
+        }
     }
 }
 
@@ -91,14 +126,18 @@ private fun Matches(state: CounterState, champions: List<Champion>) {
             .take(MAX_MATCHES)
     }
     if (matches.isEmpty()) return
-    LazyRow(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+    LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         items(matches, key = { it.slug }) { c ->
-            Column(
-                Modifier.width(64.dp).clip(RoundedCornerShape(12.dp)).clickable { state.add(c.slug) }.padding(vertical = 4.dp),
-                horizontalAlignment = Alignment.CenterHorizontally,
-            ) {
-                GameIcon(c.icon, 48.dp)
-                Text(c.name, style = MaterialTheme.typography.labelSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            val shape = RoundedCornerShape(14.dp)
+            Surface(shape = shape, color = MaterialTheme.colorScheme.surfaceContainerHigh, modifier = Modifier.width(68.dp)) {
+                Column(
+                    Modifier.clip(shape).clickable { state.add(c.slug) }.padding(vertical = 8.dp, horizontal = 4.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                ) {
+                    GameIcon(c.icon, 46.dp)
+                    Spacer(Modifier.size(5.dp))
+                    Text(c.name, style = MaterialTheme.typography.labelSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                }
             }
         }
     }
@@ -113,7 +152,7 @@ private fun EnemyChips(state: CounterState, bySlug: Map<String, Champion>) {
             InputChip(
                 selected = false,
                 onClick = { state.remove(slug) },
-                label = { Text(name) },
+                label = { Text(name, style = MaterialTheme.typography.labelMedium) },
                 avatar = { GameIcon(bySlug[slug]?.icon.orEmpty(), 24.dp) },
                 trailingIcon = { Icon(Icons.Outlined.Close, stringResource(R.string.remove_x, name), Modifier.size(16.dp)) },
             )
@@ -142,8 +181,9 @@ private fun Results(
             val picks = remember(loaded, state.lane, champions) { CounterPicker.suggest(loaded, state.lane, champions) }
             Text(
                 stringResource(R.string.best_picks_for, laneName(state.lane)),
-                style = MaterialTheme.typography.titleSmall,
-                fontWeight = FontWeight.SemiBold,
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.onBackground,
             )
             if (picks.isEmpty()) Hint(stringResource(R.string.no_counters_listed))
             picks.take(if (compact) 6 else 8).forEach { s -> PickRow(s, state, bySlug, onOpen) }
@@ -153,29 +193,38 @@ private fun Results(
 
 @Composable
 private fun PickRow(s: Suggestion, state: CounterState, bySlug: Map<String, Champion>, onOpen: ((Champion) -> Unit)?) {
+    val cs = MaterialTheme.colorScheme
     val champ = bySlug[s.pick.slug]
+    val shape = RoundedCornerShape(18.dp)
     val details = buildList {
         add(stringResource(R.string.pick_counters, s.counters.joinToString(", ")))
         s.pick.lane?.takeIf { it != state.lane }?.let { add(stringResource(R.string.pick_plays_lane, laneName(it))) }
         champ?.winIn(state.lane)?.takeIf { it > 0 }?.let { add(stringResource(R.string.win_rate, it)) }
     }
-    Row(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp))
-            .then(if (onOpen != null && champ != null) Modifier.clickable { onOpen(champ) } else Modifier)
-            .heightIn(min = 56.dp).padding(vertical = 4.dp),
-        verticalAlignment = Alignment.CenterVertically,
+    Surface(
+        shape = shape,
+        color = cs.surfaceContainerLow,
+        border = BorderStroke(1.dp, cs.outlineVariant.copy(alpha = 0.55f)),
+        modifier = Modifier.fillMaxWidth(),
     ) {
-        GameIcon(champ?.icon ?: s.pick.icon, 44.dp)
-        Spacer(Modifier.width(12.dp))
-        Column(Modifier.weight(1f)) {
-            Text(s.pick.name, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Medium)
-            Text(
-                details.joinToString(" · "),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis,
-            )
+        Row(
+            Modifier.fillMaxWidth()
+                .then(if (onOpen != null && champ != null) Modifier.clip(shape).clickable { onOpen(champ) } else Modifier)
+                .heightIn(min = 64.dp).padding(horizontal = 12.dp, vertical = 10.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            GameIcon(champ?.icon ?: s.pick.icon, 46.dp)
+            Spacer(Modifier.width(12.dp))
+            Column(Modifier.weight(1f)) {
+                Text(s.pick.name, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold)
+                Text(
+                    details.joinToString(" · "),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = cs.onSurfaceVariant,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
         }
     }
 }

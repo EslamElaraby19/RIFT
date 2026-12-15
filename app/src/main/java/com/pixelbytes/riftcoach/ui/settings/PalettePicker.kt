@@ -30,6 +30,7 @@ import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.pixelbytes.riftcoach.R
 import com.pixelbytes.riftcoach.ui.theme.Palettes
 import com.pixelbytes.riftcoach.ui.theme.ThemeState
@@ -52,9 +53,9 @@ internal fun PalettePicker(theme: ThemeState, onTheme: (ThemeState) -> Unit) {
 private fun Swatch(color: Color?, name: String, selected: Boolean, onClick: () -> Unit) {
     val cs = MaterialTheme.colorScheme
     val description = stringResource(R.string.x_theme, name)
-    Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.width(44.dp)) {
+    Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.width(40.dp)) {
         Box(
-            Modifier.size(44.dp).clip(CircleShape)
+            Modifier.size(40.dp).clip(CircleShape)
                 .border(2.dp, if (selected) cs.onSurface else Color.Transparent, CircleShape)
                 .padding(4.dp).clip(CircleShape)
                 .background(color?.let { Brush.linearGradient(listOf(it, it)) } ?: Brush.sweepGradient(RAINBOW))
@@ -65,9 +66,15 @@ private fun Swatch(color: Color?, name: String, selected: Boolean, onClick: () -
                 },
             contentAlignment = Alignment.Center,
         ) {
-            if (selected) Icon(Icons.Outlined.Check, null, Modifier.size(18.dp), tint = if (color == null) Color.White else cs.onPrimary)
+            if (selected) Icon(Icons.Outlined.Check, null, Modifier.size(16.dp), tint = if (color == null) Color.White else cs.onPrimary)
         }
-        Text(name, style = MaterialTheme.typography.labelSmall, color = cs.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Clip)
+        Text(
+            name,
+            style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp, lineHeight = 13.sp),
+            color = cs.onSurfaceVariant,
+            maxLines = 1,
+            overflow = TextOverflow.Clip,
+        )
     }
 }
 

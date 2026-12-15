@@ -1,5 +1,6 @@
 package com.pixelbytes.riftcoach.ui.tiers
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -40,6 +41,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -54,6 +57,7 @@ import com.pixelbytes.riftcoach.ui.components.EmptyState
 import com.pixelbytes.riftcoach.ui.components.GameIcon
 import com.pixelbytes.riftcoach.ui.components.SourceNote
 import com.pixelbytes.riftcoach.ui.components.laneName
+import com.pixelbytes.riftcoach.ui.theme.DisplayFamily
 import com.pixelbytes.riftcoach.ui.theme.OnAccent
 import com.pixelbytes.riftcoach.ui.theme.TrendDown
 import com.pixelbytes.riftcoach.ui.theme.TrendUp
@@ -75,13 +79,15 @@ fun TierList(tiers: List<TierEntry>, champions: List<Champion>, compact: Boolean
         verticalArrangement = Arrangement.spacedBy(if (compact) 8.dp else 12.dp),
     ) {
         if (!compact) item {
-            Text(stringResource(R.string.tier_list), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.SemiBold)
-            Text(stringResource(R.string.tier_list_subtitle), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text(stringResource(R.string.tier_list), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+                Text(stringResource(R.string.tier_list_subtitle), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
         }
         item {
             LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                item { FilterChip(lane == null, { lane = null }, { Text(stringResource(R.string.all)) }) }
-                items(Lane.entries) { l -> FilterChip(lane == l, { lane = l }, { Text(laneName(l)) }) }
+                item { LaneChip(stringResource(R.string.all), lane == null) { lane = null } }
+                items(Lane.entries) { l -> LaneChip(laneName(l), lane == l) { lane = l } }
             }
         }
         if (tiers.isEmpty()) item { EmptyState(Icons.Outlined.Leaderboard, stringResource(R.string.loading_tiers)) }
@@ -92,13 +98,37 @@ fun TierList(tiers: List<TierEntry>, champions: List<Champion>, compact: Boolean
     }
 }
 
+@Composable
+private fun LaneChip(label: String, selected: Boolean, onClick: () -> Unit) = FilterChip(
+    selected = selected,
+    onClick = onClick,
+    label = { Text(label, style = MaterialTheme.typography.labelMedium, maxLines = 1) },
+)
+
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun TierRow(tier: String, entries: List<TierEntry>, bySlug: Map<String, Champion>, showLane: Boolean, onOpen: ((Champion) -> Unit)?) {
-    Surface(shape = RoundedCornerShape(20.dp), color = MaterialTheme.colorScheme.surfaceContainer) {
+    val cs = MaterialTheme.colorScheme
+    val color = tierColor(tier)
+    Surface(
+        shape = RoundedCornerShape(22.dp),
+        color = color.copy(alpha = 0.07f).compositeOver(cs.surfaceContainer),
+        border = BorderStroke(1.dp, color.copy(alpha = 0.22f)),
+    ) {
         Row(Modifier.fillMaxWidth().padding(12.dp)) {
-            Box(Modifier.size(44.dp).clip(RoundedCornerShape(12.dp)).background(tierColor(tier)), contentAlignment = Alignment.Center) {
-                Text(tier, fontWeight = FontWeight.Black, fontSize = 18.sp, color = OnAccent)
+            Box(
+                Modifier.size(46.dp).clip(RoundedCornerShape(14.dp))
+                    .background(Brush.verticalGradient(listOf(color, color.copy(alpha = 0.74f)))),
+                contentAlignment = Alignment.Center,
+            ) {
+                Text(
+                    tier,
+                    style = MaterialTheme.typography.titleLarge.copy(fontFamily = DisplayFamily, letterSpacing = 0.sp),
+                    fontWeight = FontWeight.Black,
+                    fontSize = 19.sp,
+                    lineHeight = 24.sp,
+                    color = OnAccent,
+                )
             }
             Spacer(Modifier.width(12.dp))
             FlowRow(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {

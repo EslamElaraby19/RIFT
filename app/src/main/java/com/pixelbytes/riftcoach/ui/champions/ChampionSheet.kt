@@ -1,5 +1,6 @@
 package com.pixelbytes.riftcoach.ui.champions
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -7,6 +8,8 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -42,10 +45,12 @@ fun ChampionSheet(state: ChampionDetailState, champions: List<Champion>, onOpen:
     val champ = state.champion
     val bySlug = remember(champions) { champions.associateBy { it.slug } }
     val uri = LocalUriHandler.current
-    Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp).padding(bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+    Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp).padding(bottom = 28.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
         Header(champ, state.guide?.tier)
         if (champ.roles.isNotEmpty()) {
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { champ.roles.forEach { LaneStat(it, Modifier.weight(1f)) } }
+            LazyRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                items(champ.roles, key = { it.lane }) { r -> LaneStat(r) }
+            }
         }
         val guide = state.guide
         when {
@@ -63,38 +68,54 @@ fun ChampionSheet(state: ChampionDetailState, champions: List<Champion>, onOpen:
 }
 
 @Composable
-private fun Header(champ: Champion, tier: String?) = Row(verticalAlignment = Alignment.CenterVertically) {
-    GameIcon(champ.icon, 72.dp)
-    Spacer(Modifier.width(16.dp))
-    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        Text(champ.name, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.SemiBold)
-        if (!tier.isNullOrEmpty()) {
-            Surface(shape = RoundedCornerShape(8.dp), color = MaterialTheme.colorScheme.primaryContainer) {
-                Text(
-                    stringResource(R.string.tier_x, tier),
-                    Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
-                    style = MaterialTheme.typography.labelLarge,
-                    color = MaterialTheme.colorScheme.onPrimaryContainer,
-                )
+private fun Header(champ: Champion, tier: String?) {
+    val cs = MaterialTheme.colorScheme
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        GameIcon(champ.icon, 76.dp)
+        Spacer(Modifier.width(16.dp))
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(7.dp)) {
+            Text(champ.name, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+            if (!tier.isNullOrEmpty()) {
+                Surface(
+                    shape = RoundedCornerShape(10.dp),
+                    color = cs.primaryContainer,
+                    border = BorderStroke(1.dp, cs.primary.copy(alpha = 0.25f)),
+                ) {
+                    Text(
+                        stringResource(R.string.tier_x, tier),
+                        Modifier.padding(horizontal = 11.dp, vertical = 5.dp),
+                        style = MaterialTheme.typography.labelLarge,
+                        color = cs.onPrimaryContainer,
+                    )
+                }
             }
         }
     }
 }
 
 @Composable
-private fun LaneStat(r: RoleStat, modifier: Modifier) = Surface(
-    shape = RoundedCornerShape(14.dp),
-    color = MaterialTheme.colorScheme.surfaceContainerHigh,
-    modifier = modifier,
-) {
-    Column(Modifier.padding(horizontal = 12.dp, vertical = 10.dp)) {
-        Text(laneName(r.lane), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
-        Text(stringResource(R.string.percent, r.win), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
-        Text(
-            stringResource(R.string.win_pick_ban, r.pick, r.ban),
-            style = MaterialTheme.typography.labelSmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
+private fun LaneStat(r: RoleStat) {
+    val cs = MaterialTheme.colorScheme
+    Surface(
+        shape = RoundedCornerShape(18.dp),
+        color = cs.surfaceContainerLow,
+        border = BorderStroke(1.dp, cs.outlineVariant.copy(alpha = 0.55f)),
+        modifier = Modifier.width(156.dp),
+    ) {
+        Column(Modifier.padding(horizontal = 14.dp, vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(laneName(r.lane), style = MaterialTheme.typography.labelLarge, color = cs.primary, fontWeight = FontWeight.SemiBold)
+            Text(
+                stringResource(R.string.percent, r.win),
+                style = MaterialTheme.typography.titleLarge,
+                fontWeight = FontWeight.Bold,
+            )
+            Text(
+                stringResource(R.string.win_pick_ban, r.pick, r.ban),
+                style = MaterialTheme.typography.labelSmall,
+                color = cs.onSurfaceVariant,
+                maxLines = 2,
+            )
+        }
     }
 }
 

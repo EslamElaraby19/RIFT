@@ -33,6 +33,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 
 /** One destination of [FloatingNav]. */
@@ -42,9 +43,14 @@ data class NavItem<T>(val key: T, val label: String, val icon: ImageVector)
 @Composable
 fun <T> FloatingNav(items: List<NavItem<T>>, selected: T, onSelect: (T) -> Unit) {
     val cs = MaterialTheme.colorScheme
-    Box(Modifier.fillMaxWidth().navigationBarsPadding().padding(top = 4.dp, bottom = 12.dp), contentAlignment = Alignment.Center) {
-        Surface(shape = CircleShape, color = cs.surfaceContainerHigh, shadowElevation = 10.dp, border = BorderStroke(1.dp, cs.outlineVariant)) {
-            Row(Modifier.padding(6.dp), horizontalArrangement = Arrangement.spacedBy(2.dp)) {
+    Box(Modifier.fillMaxWidth().navigationBarsPadding().padding(top = 4.dp, bottom = 12.dp, start = 12.dp, end = 12.dp), contentAlignment = Alignment.Center) {
+        Surface(
+            shape = CircleShape,
+            color = cs.surfaceContainerHigh,
+            shadowElevation = 12.dp,
+            border = BorderStroke(1.dp, cs.outlineVariant.copy(alpha = 0.8f)),
+        ) {
+            Row(Modifier.padding(5.dp), horizontalArrangement = Arrangement.spacedBy(2.dp)) {
                 items.forEach { item ->
                     val on = item.key == selected
                     val bg by animateColorAsState(if (on) cs.primary else Color.Transparent, tween(NAV_MS), label = "navBg")
@@ -53,16 +59,23 @@ fun <T> FloatingNav(items: List<NavItem<T>>, selected: T, onSelect: (T) -> Unit)
                         Modifier.clip(CircleShape).background(bg)
                             .clickable(role = Role.Tab) { onSelect(item.key) }
                             .semantics { this.selected = on }
-                            .heightIn(min = 48.dp).padding(horizontal = 14.dp),
+                            .heightIn(min = 46.dp).padding(horizontal = 11.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        Icon(item.icon, item.label, Modifier.size(22.dp), tint = fg)
+                        Icon(item.icon, item.label, Modifier.size(21.dp), tint = fg)
                         AnimatedVisibility(
                             on,
                             enter = fadeIn(tween(NAV_MS)) + expandHorizontally(tween(NAV_MS)),
-                            exit = fadeOut(tween(120)) + shrinkHorizontally(tween(150)),
+                            exit = fadeOut(tween(110)) + shrinkHorizontally(tween(140)),
                         ) {
-                            Text(item.label, Modifier.padding(start = 8.dp), color = fg, style = MaterialTheme.typography.labelLarge, maxLines = 1)
+                            Text(
+                                item.label,
+                                Modifier.padding(start = 6.dp),
+                                color = fg,
+                                style = MaterialTheme.typography.labelMedium,
+                                fontWeight = FontWeight.SemiBold,
+                                maxLines = 1,
+                            )
                         }
                     }
                 }
