@@ -1,5 +1,6 @@
 package com.pixelbytes.riftcoach.ui.champions
 
+import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -45,7 +46,8 @@ fun ChampionSheet(state: ChampionDetailState, champions: List<Champion>, onOpen:
     val champ = state.champion
     val bySlug = remember(champions) { champions.associateBy { it.slug } }
     val uri = LocalUriHandler.current
-    Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp).padding(bottom = 28.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+    // animateContentSize: the sheet grows smoothly when the guide arrives instead of jumping.
+    Column(Modifier.fillMaxWidth().animateContentSize().padding(horizontal = 20.dp).padding(bottom = 28.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
         Header(champ, state.guide?.tier)
         if (champ.roles.isNotEmpty()) {
             LazyRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {

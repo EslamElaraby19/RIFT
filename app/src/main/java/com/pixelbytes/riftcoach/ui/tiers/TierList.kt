@@ -59,8 +59,8 @@ import com.pixelbytes.riftcoach.ui.components.SourceNote
 import com.pixelbytes.riftcoach.ui.components.laneName
 import com.pixelbytes.riftcoach.ui.theme.DisplayFamily
 import com.pixelbytes.riftcoach.ui.theme.OnAccent
-import com.pixelbytes.riftcoach.ui.theme.TrendDown
-import com.pixelbytes.riftcoach.ui.theme.TrendUp
+import com.pixelbytes.riftcoach.ui.theme.trendDown
+import com.pixelbytes.riftcoach.ui.theme.trendUp
 import com.pixelbytes.riftcoach.ui.theme.tierColor
 
 /**
@@ -165,7 +165,7 @@ private fun TierChampion(e: TierEntry, champion: Champion?, showLane: Boolean, o
                     if (e.delta > 0) Icons.Outlined.ArrowDropUp else Icons.Outlined.ArrowDropDown,
                     stringResource(if (e.delta > 0) R.string.moved_up else R.string.moved_down),
                     Modifier.align(Alignment.TopEnd).offset(6.dp, (-6).dp).size(22.dp).clip(CircleShape).background(MaterialTheme.colorScheme.surface),
-                    tint = if (e.delta > 0) TrendUp else TrendDown,
+                    tint = if (e.delta > 0) trendUp() else trendDown(),
                 )
             }
         }

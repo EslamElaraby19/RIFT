@@ -67,7 +67,7 @@ fun ItemsScreen(vm: MainViewModel) {
             horizontalArrangement = Arrangement.spacedBy(10.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            items(shown, key = { it.name }) { ItemCell(it) }
+            items(shown, key = { it.name }) { ItemCell(it, Modifier.animateItem()) }
         }
     }
 }
@@ -80,10 +80,11 @@ private fun TagChip(label: String, selected: Boolean, onClick: () -> Unit) = Fil
 )
 
 @Composable
-private fun ItemCell(item: Item) {
+private fun ItemCell(item: Item, modifier: Modifier = Modifier) {
     val cs = MaterialTheme.colorScheme
     Surface(
         shape = RoundedCornerShape(18.dp),
+        modifier = modifier,
         color = cs.surfaceContainerLow,
         contentColor = cs.onSurface,
         border = BorderStroke(1.dp, cs.outlineVariant.copy(alpha = 0.5f)),

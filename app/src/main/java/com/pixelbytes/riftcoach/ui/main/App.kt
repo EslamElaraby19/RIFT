@@ -1,7 +1,11 @@
 package com.pixelbytes.riftcoach.ui.main
 
-import androidx.compose.animation.Crossfade
+import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
@@ -71,7 +75,16 @@ fun App(vm: MainViewModel, onToggleBubble: () -> Unit, onScanImage: () -> Unit) 
                 FloatingNav(Tab.entries.map { NavItem(it, stringResource(it.label), it.icon) }, tab) { tab = it }
             },
         ) { pad ->
-            Crossfade(tab, Modifier.padding(pad), animationSpec = tween(180), label = "tab") { t ->
+            AnimatedContent(
+                tab,
+                Modifier.padding(pad),
+                // Fade-through: the old tab leaves fast, the new one settles in from 97%.
+                transitionSpec = {
+                    (fadeIn(tween(TAB_IN_MS, delayMillis = TAB_OUT_MS)) + scaleIn(tween(TAB_IN_MS, delayMillis = TAB_OUT_MS), TAB_SCALE))
+                        .togetherWith(fadeOut(tween(TAB_OUT_MS)))
+                },
+                label = "tab",
+            ) { t ->
                 when (t) {
                     Tab.Coach -> CoachScreen(vm, onToggleBubble, onScanImage)
                     Tab.Tiers -> TiersScreen(vm)
@@ -109,3 +122,7 @@ private fun TopBar(onSettings: () -> Unit) = Row(
         Icon(Icons.Outlined.Settings, stringResource(R.string.settings), Modifier.size(21.dp))
     }
 }
+
+private const val TAB_IN_MS = 210
+private const val TAB_OUT_MS = 90
+private const val TAB_SCALE = 0.97f

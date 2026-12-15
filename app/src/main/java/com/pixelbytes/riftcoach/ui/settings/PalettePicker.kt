@@ -23,6 +23,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -32,9 +33,11 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.pixelbytes.riftcoach.R
+import com.pixelbytes.riftcoach.ui.theme.OnAccent
 import com.pixelbytes.riftcoach.ui.theme.Palettes
 import com.pixelbytes.riftcoach.ui.theme.ThemeState
 import com.pixelbytes.riftcoach.ui.theme.WALLPAPER
+import com.pixelbytes.riftcoach.ui.theme.WallpaperSwatch
 import com.pixelbytes.riftcoach.ui.theme.isDark
 
 /** One swatch per accent plus a rainbow "Auto" swatch for wallpaper colours. */
@@ -58,7 +61,7 @@ private fun Swatch(color: Color?, name: String, selected: Boolean, onClick: () -
             Modifier.size(40.dp).clip(CircleShape)
                 .border(2.dp, if (selected) cs.onSurface else Color.Transparent, CircleShape)
                 .padding(4.dp).clip(CircleShape)
-                .background(color?.let { Brush.linearGradient(listOf(it, it)) } ?: Brush.sweepGradient(RAINBOW))
+                .background(color?.let { Brush.linearGradient(listOf(it, it)) } ?: Brush.sweepGradient(WallpaperSwatch))
                 .clickable(role = Role.RadioButton, onClick = onClick)
                 .semantics {
                     contentDescription = description
@@ -66,7 +69,7 @@ private fun Swatch(color: Color?, name: String, selected: Boolean, onClick: () -
                 },
             contentAlignment = Alignment.Center,
         ) {
-            if (selected) Icon(Icons.Outlined.Check, null, Modifier.size(16.dp), tint = if (color == null) Color.White else cs.onPrimary)
+            if (selected) Icon(Icons.Outlined.Check, null, Modifier.size(16.dp), tint = if (color != null && color.luminance() > SWATCH_LIGHT) OnAccent else Color.White)
         }
         Text(
             name,
@@ -78,4 +81,6 @@ private fun Swatch(color: Color?, name: String, selected: Boolean, onClick: () -
     }
 }
 
-private val RAINBOW = listOf(Color(0xFFF87171), Color(0xFFFBBF24), Color(0xFF34D399), Color(0xFF60A5FA), Color(0xFFA78BFA), Color(0xFFF87171))
+
+/** Above this luminance a swatch is light enough for dark check marks. */
+private const val SWATCH_LIGHT = 0.4f

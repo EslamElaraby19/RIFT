@@ -87,6 +87,7 @@ fun ChampionsScreen(vm: MainViewModel) {
                 val shape = RoundedCornerShape(if (small) 12.dp else 17.dp)
                 Surface(
                     shape = shape,
+                    modifier = Modifier.animateItem(),
                     color = cs.surfaceContainerLow,
                     contentColor = cs.onSurface,
                     border = BorderStroke(1.dp, cs.outlineVariant.copy(alpha = 0.5f)),

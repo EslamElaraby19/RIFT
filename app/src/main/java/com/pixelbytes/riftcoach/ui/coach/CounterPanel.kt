@@ -135,7 +135,7 @@ private fun Matches(state: CounterState, champions: List<Champion>) {
                 color = cs.surfaceContainerLow,
                 contentColor = cs.onSurface,
                 border = BorderStroke(1.dp, cs.outlineVariant.copy(alpha = 0.5f)),
-                modifier = Modifier.width(68.dp),
+                modifier = Modifier.width(68.dp).animateItem(),
             ) {
                 Column(
                     Modifier.clip(shape).clickable { state.add(c.slug) }.padding(vertical = 8.dp, horizontal = 4.dp),
@@ -159,6 +159,7 @@ private fun EnemyChips(state: CounterState, bySlug: Map<String, Champion>) {
             InputChip(
                 selected = false,
                 onClick = { state.remove(slug) },
+                modifier = Modifier.animateItem(),
                 label = { Text(name, style = MaterialTheme.typography.labelMedium) },
                 avatar = { GameIcon(bySlug[slug]?.icon.orEmpty(), 24.dp) },
                 trailingIcon = { Icon(Icons.Outlined.Close, stringResource(R.string.remove_x, name), Modifier.size(16.dp)) },
