@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 120" width="720" height="240">
+  <rect width="360" height="120" fill="#0B0F15"/>
+  <g transform="translate(6,6)"><clipPath id="c"><rect width="108" height="108" rx="26"/></clipPath>
+    <g clip-path="url(#c)"><rect width="108" height="108" fill="#0B1220"/>
+    <path fill="#C8AA6E" d="M54,28 L30,54 L54,80 L48,62 L56,52 L50,40 Z"/>
+    <path fill="#C8AA6E" d="M58,32 L78,54 L58,76 L52,62 L60,52 L54,40 Z"/></g></g>
+  <g transform="translate(140,38) scale(0.8)"><path fill="#C8AA6E" d="M28,2 L4,28 L28,54 L22,36 L30,26 L24,14 Z"/><path fill="#C8AA6E" d="M32,6 L52,28 L32,50 L26,36 L34,26 L28,14 Z"/></g>
+  <text x="192" y="72" font-family="Georgia, serif" font-weight="bold" font-size="34" letter-spacing="8" fill="#E8EAED">RIFT</text>
+</svg>
