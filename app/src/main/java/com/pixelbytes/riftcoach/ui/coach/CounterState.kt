@@ -14,6 +14,7 @@ import com.pixelbytes.riftcoach.data.ocr.ScreenTextReader
 import com.pixelbytes.riftcoach.data.settings.Settings
 import com.pixelbytes.riftcoach.domain.NameMatcher
 import com.pixelbytes.riftcoach.domain.ScanResult
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 
@@ -68,12 +69,19 @@ class CounterState(private val repository: RiftRepository, private val settings:
     fun scan(bitmap: Bitmap, champions: List<Champion>) {
         scan = ScanStatus.Reading
         scope.launch {
+            var finished = false
             scan = try {
                 val result = NameMatcher.match(ScreenTextReader.read(bitmap), champions)
                 result.enemies.forEach(::add)
+                finished = true
                 ScanStatus.Done(result)
+            } catch (e: CancellationException) {
+                throw e // OCR may still be using the bitmap; let it leak to GC instead of recycling under it
             } catch (e: Exception) {
+                finished = true
                 ScanStatus.Failed(e.message.orEmpty())
+            } finally {
+                if (finished) bitmap.recycle()
             }
         }
     }

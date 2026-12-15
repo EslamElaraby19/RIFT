@@ -29,7 +29,6 @@ import com.pixelbytes.riftcoach.riftApp
 import com.pixelbytes.riftcoach.ui.coach.CounterState
 import com.pixelbytes.riftcoach.ui.coach.ScanStatus
 import com.pixelbytes.riftcoach.ui.theme.overlayColors
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlin.math.abs
 
@@ -48,6 +47,7 @@ class BubbleService : LifecycleService(), SavedStateRegistryOwner {
     private var bubble: View? = null
     private var panel: View? = null
     private var capture: ScreenCapture? = null
+    private var scanning = false
 
     override fun onCreate() {
         savedState.performRestore(null)
@@ -79,22 +79,40 @@ class BubbleService : LifecycleService(), SavedStateRegistryOwner {
         bubble?.let(windows::removeView)
         panel?.let(windows::removeView)
         capture?.release()
+        capture = null
         super.onDestroy()
     }
 
-    /** Hide the overlay, take the next frame, then read the names on it. */
+    /** Hide the overlay for the shortest time that lets a fresh frame arrive, then read the names on it. */
     private fun scanScreen() {
+        if (scanning) return
         val cap = capture ?: run {
             counter.scan = ScanStatus.CaptureOff
             return
         }
+        scanning = true
+        val bubbleBefore = bubble?.visibility
+        val panelBefore = panel?.visibility
         lifecycleScope.launch {
-            setOverlayVisible(false)
-            delay(OVERLAY_HIDE_MS) // let the overlay leave the screen before grabbing
-            val frame = cap.nextFrame()
-            setOverlayVisible(true)
+            val frame = try {
+                val hideAt = System.nanoTime()
+                setOverlayVisible(false)
+                // Frames captured in the next few frames may still show the overlay leaving; ignore them.
+                cap.beginCapture(hideAt + OVERLAY_GRACE_MS * NANOS_PER_MS)
+                cap.awaitFrame()
+            } finally {
+                cap.endCapture()
+                restoreOverlay(bubbleBefore, panelBefore)
+                scanning = false
+            }
             if (frame == null) counter.scan = ScanStatus.NoFrame else counter.scan(frame, repository.cached().champions)
         }
+    }
+
+    private fun restoreOverlay(bubbleBefore: Int?, panelBefore: Int?) {
+        bubble?.visibility = bubbleBefore ?: View.VISIBLE
+        // A panel closed while the scan ran stays closed.
+        panel?.let { if (it.visibility != View.GONE) it.visibility = panelBefore ?: View.VISIBLE }
     }
 
     private fun setOverlayVisible(visible: Boolean) {
@@ -237,7 +255,9 @@ class BubbleService : LifecycleService(), SavedStateRegistryOwner {
         private const val CHANNEL_ID = "bubble"
         private const val NOTIFICATION_ID = 1
         private const val BUBBLE_DP = 52
-        private const val OVERLAY_HIDE_MS = 250L
+        /** Grace period after hiding the overlay: about 3–4 display frames, enough for it to leave the screen. */
+        private const val OVERLAY_GRACE_MS = 60L
+        private const val NANOS_PER_MS = 1_000_000L
         private const val PANEL_WIDTH = 0.42f
         private const val PANEL_HEIGHT = 0.9f
     }
