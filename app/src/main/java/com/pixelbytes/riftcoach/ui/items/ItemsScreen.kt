@@ -80,33 +80,38 @@ private fun TagChip(label: String, selected: Boolean, onClick: () -> Unit) = Fil
 )
 
 @Composable
-private fun ItemCell(item: Item) = Surface(
-    shape = RoundedCornerShape(18.dp),
-    color = MaterialTheme.colorScheme.surfaceContainerLow,
-    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)),
-) {
-    Column(
-        Modifier.fillMaxWidth().padding(horizontal = 6.dp, vertical = 12.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
+private fun ItemCell(item: Item) {
+    val cs = MaterialTheme.colorScheme
+    Surface(
+        shape = RoundedCornerShape(18.dp),
+        color = cs.surfaceContainerLow,
+        contentColor = cs.onSurface,
+        border = BorderStroke(1.dp, cs.outlineVariant.copy(alpha = 0.5f)),
     ) {
-        GameIcon(item.icon, 54.dp)
-        Spacer(Modifier.height(7.dp))
-        Text(
-            item.name,
-            style = MaterialTheme.typography.labelSmall,
-            fontWeight = FontWeight.SemiBold,
-            maxLines = 2,
-            overflow = TextOverflow.Ellipsis,
-            textAlign = TextAlign.Center,
-        )
-        Spacer(Modifier.height(3.dp))
-        Text(
-            item.tags.joinToString(" · "),
-            style = MaterialTheme.typography.labelSmall.copy(fontSize = 9.sp, lineHeight = 13.sp),
-            color = MaterialTheme.colorScheme.primary,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-            textAlign = TextAlign.Center,
-        )
+        Column(
+            Modifier.fillMaxWidth().padding(horizontal = 6.dp, vertical = 12.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            GameIcon(item.icon, 54.dp)
+            Spacer(Modifier.height(7.dp))
+            Text(
+                item.name,
+                style = MaterialTheme.typography.labelSmall,
+                fontWeight = FontWeight.SemiBold,
+                color = cs.onSurface,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+                textAlign = TextAlign.Center,
+            )
+            Spacer(Modifier.height(3.dp))
+            Text(
+                item.tags.joinToString(" · "),
+                style = MaterialTheme.typography.labelSmall.copy(fontSize = 9.sp, lineHeight = 13.sp),
+                color = cs.primary,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                textAlign = TextAlign.Center,
+            )
+        }
     }
 }

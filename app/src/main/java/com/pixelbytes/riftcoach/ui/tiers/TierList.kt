@@ -79,9 +79,15 @@ fun TierList(tiers: List<TierEntry>, champions: List<Champion>, compact: Boolean
         verticalArrangement = Arrangement.spacedBy(if (compact) 8.dp else 12.dp),
     ) {
         if (!compact) item {
+            val cs = MaterialTheme.colorScheme
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text(stringResource(R.string.tier_list), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
-                Text(stringResource(R.string.tier_list_subtitle), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(
+                    stringResource(R.string.tier_list),
+                    style = MaterialTheme.typography.headlineSmall,
+                    fontWeight = FontWeight.Bold,
+                    color = cs.onBackground,
+                )
+                Text(stringResource(R.string.tier_list_subtitle), style = MaterialTheme.typography.bodySmall, color = cs.onSurfaceVariant)
             }
         }
         item {
@@ -113,6 +119,7 @@ private fun TierRow(tier: String, entries: List<TierEntry>, bySlug: Map<String, 
     Surface(
         shape = RoundedCornerShape(22.dp),
         color = color.copy(alpha = 0.07f).compositeOver(cs.surfaceContainer),
+        contentColor = cs.onSurface,
         border = BorderStroke(1.dp, color.copy(alpha = 0.22f)),
     ) {
         Row(Modifier.fillMaxWidth().padding(12.dp)) {
@@ -163,7 +170,13 @@ private fun TierChampion(e: TierEntry, champion: Champion?, showLane: Boolean, o
             }
         }
         Spacer(Modifier.height(4.dp))
-        Text(e.name, style = MaterialTheme.typography.labelSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Text(
+            e.name,
+            style = MaterialTheme.typography.labelSmall,
+            color = MaterialTheme.colorScheme.onSurface,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
         if (showLane && e.lane != null) {
             Text(laneName(e.lane), style = MaterialTheme.typography.labelSmall.copy(fontSize = 9.sp), color = MaterialTheme.colorScheme.primary)
         }

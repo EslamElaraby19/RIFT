@@ -88,6 +88,7 @@ fun ChampionsScreen(vm: MainViewModel) {
                 Surface(
                     shape = shape,
                     color = cs.surfaceContainerLow,
+                    contentColor = cs.onSurface,
                     border = BorderStroke(1.dp, cs.outlineVariant.copy(alpha = 0.5f)),
                 ) {
                     Column(
@@ -104,6 +105,7 @@ fun ChampionsScreen(vm: MainViewModel) {
                             c.name,
                             style = if (small) MaterialTheme.typography.labelSmall else MaterialTheme.typography.labelMedium,
                             fontWeight = FontWeight.SemiBold,
+                            color = cs.onSurface,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                             textAlign = TextAlign.Center,

@@ -129,14 +129,21 @@ private fun Matches(state: CounterState, champions: List<Champion>) {
     LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         items(matches, key = { it.slug }) { c ->
             val shape = RoundedCornerShape(14.dp)
-            Surface(shape = shape, color = MaterialTheme.colorScheme.surfaceContainerHigh, modifier = Modifier.width(68.dp)) {
+            val cs = MaterialTheme.colorScheme
+            Surface(
+                shape = shape,
+                color = cs.surfaceContainerLow,
+                contentColor = cs.onSurface,
+                border = BorderStroke(1.dp, cs.outlineVariant.copy(alpha = 0.5f)),
+                modifier = Modifier.width(68.dp),
+            ) {
                 Column(
                     Modifier.clip(shape).clickable { state.add(c.slug) }.padding(vertical = 8.dp, horizontal = 4.dp),
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
                     GameIcon(c.icon, 46.dp)
                     Spacer(Modifier.size(5.dp))
-                    Text(c.name, style = MaterialTheme.typography.labelSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(c.name, style = MaterialTheme.typography.labelSmall, color = cs.onSurface, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
             }
         }
@@ -204,6 +211,7 @@ private fun PickRow(s: Suggestion, state: CounterState, bySlug: Map<String, Cham
     Surface(
         shape = shape,
         color = cs.surfaceContainerLow,
+        contentColor = cs.onSurface,
         border = BorderStroke(1.dp, cs.outlineVariant.copy(alpha = 0.55f)),
         modifier = Modifier.fillMaxWidth(),
     ) {
@@ -216,7 +224,7 @@ private fun PickRow(s: Suggestion, state: CounterState, bySlug: Map<String, Cham
             GameIcon(champ?.icon ?: s.pick.icon, 46.dp)
             Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f)) {
-                Text(s.pick.name, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold)
+                Text(s.pick.name, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold, color = cs.onSurface)
                 Text(
                     details.joinToString(" · "),
                     style = MaterialTheme.typography.bodySmall,

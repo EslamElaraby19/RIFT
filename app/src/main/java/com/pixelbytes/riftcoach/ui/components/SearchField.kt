@@ -51,7 +51,7 @@ fun SearchField(
         trailingIcon = {
             if (value.isNotEmpty()) {
                 IconButton({ onChange("") }) {
-                    Icon(Icons.Outlined.Close, stringResource(R.string.clear_search), Modifier.size(20.dp))
+                    Icon(Icons.Outlined.Close, stringResource(R.string.clear_search), Modifier.size(20.dp), tint = cs.onSurfaceVariant)
                 }
             }
         },

@@ -74,7 +74,7 @@ private fun Header(champ: Champion, tier: String?) {
         GameIcon(champ.icon, 76.dp)
         Spacer(Modifier.width(16.dp))
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(7.dp)) {
-            Text(champ.name, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+            Text(champ.name, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold, color = cs.onSurface)
             if (!tier.isNullOrEmpty()) {
                 Surface(
                     shape = RoundedCornerShape(10.dp),
@@ -99,6 +99,7 @@ private fun LaneStat(r: RoleStat) {
     Surface(
         shape = RoundedCornerShape(18.dp),
         color = cs.surfaceContainerLow,
+        contentColor = cs.onSurface,
         border = BorderStroke(1.dp, cs.outlineVariant.copy(alpha = 0.55f)),
         modifier = Modifier.width(156.dp),
     ) {
@@ -108,6 +109,7 @@ private fun LaneStat(r: RoleStat) {
                 stringResource(R.string.percent, r.win),
                 style = MaterialTheme.typography.titleLarge,
                 fontWeight = FontWeight.Bold,
+                color = cs.onSurface,
             )
             Text(
                 stringResource(R.string.win_pick_ban, r.pick, r.ban),

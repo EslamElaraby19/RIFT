@@ -60,6 +60,7 @@ fun SettingsSheet(theme: ThemeState, onTheme: (ThemeState) -> Unit) {
             stringResource(R.string.settings),
             style = MaterialTheme.typography.headlineSmall,
             fontWeight = FontWeight.Bold,
+            color = cs.onSurface,
             modifier = Modifier.padding(start = 4.dp, top = 2.dp, bottom = 4.dp),
         )
 
@@ -145,6 +146,7 @@ private fun Section(title: String, content: @Composable ColumnScope.() -> Unit) 
         Surface(
             shape = RoundedCornerShape(22.dp),
             color = cs.surfaceContainer,
+            contentColor = cs.onSurface,
             border = BorderStroke(1.dp, cs.outlineVariant.copy(alpha = 0.5f)),
             modifier = Modifier.fillMaxWidth(),
         ) {
@@ -159,7 +161,7 @@ private fun SwitchRow(title: String, sub: String, checked: Boolean, onChange: (B
         .heightIn(min = 56.dp).padding(vertical = 4.dp),
 ) {
     Column(Modifier.weight(1f).padding(top = 3.dp, end = 8.dp)) {
-        Text(title, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Medium)
+        Text(title, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Medium, color = MaterialTheme.colorScheme.onSurface)
         Text(sub, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
     Switch(checked, null)

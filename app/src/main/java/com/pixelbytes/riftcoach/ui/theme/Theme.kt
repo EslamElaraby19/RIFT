@@ -3,6 +3,7 @@ package com.pixelbytes.riftcoach.ui.theme
 import android.content.Context
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.ColorScheme
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
@@ -28,9 +29,16 @@ fun isDark(t: ThemeState) = when (t.mode) {
 }
 
 @Composable
-fun RiftTheme(t: ThemeState, content: @Composable () -> Unit) = MaterialTheme(colorScheme = scheme(t), typography = RiftTypography) {
-    // Bare Text() calls pick up the theme's body face instead of the platform default.
-    CompositionLocalProvider(LocalTextStyle provides MaterialTheme.typography.bodyLarge, content = content)
+fun RiftTheme(t: ThemeState, content: @Composable () -> Unit) {
+    val colors = scheme(t)
+    MaterialTheme(colorScheme = colors, typography = RiftTypography) {
+        // Bare Text() outside a Surface still gets readable on-background text and the theme's body face.
+        CompositionLocalProvider(
+            LocalContentColor provides colors.onBackground,
+            LocalTextStyle provides MaterialTheme.typography.bodyLarge,
+            content = content,
+        )
+    }
 }
 
 /** Text on top of any tier or accent fill; these fills are always light enough for dark text. */

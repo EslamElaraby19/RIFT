@@ -67,6 +67,7 @@ private fun BubbleCard(on: Boolean, onToggle: () -> Unit) {
     Surface(
         shape = RoundedCornerShape(28.dp),
         color = cs.surfaceContainer,
+        contentColor = cs.onSurface,
         border = BorderStroke(1.dp, cs.outlineVariant.copy(alpha = 0.6f)),
         modifier = Modifier.fillMaxWidth(),
     ) {

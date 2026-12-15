@@ -49,6 +49,7 @@ internal fun GuideCard(title: String, content: @Composable ColumnScope.() -> Uni
     Surface(
         shape = RoundedCornerShape(22.dp),
         color = cs.surfaceContainer,
+        contentColor = cs.onSurface,
         border = BorderStroke(1.dp, cs.outlineVariant.copy(alpha = 0.55f)),
         modifier = Modifier.fillMaxWidth(),
     ) {
@@ -56,7 +57,7 @@ internal fun GuideCard(title: String, content: @Composable ColumnScope.() -> Uni
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Box(Modifier.size(width = 4.dp, height = 16.dp).clip(RoundedCornerShape(2.dp)).background(cs.primary))
                 Spacer(Modifier.width(9.dp))
-                Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, color = cs.onSurface)
             }
             content()
         }
@@ -75,6 +76,7 @@ internal fun IconStrip(section: BuildSection) = Column(verticalArrangement = Arr
                 Text(
                     e.name,
                     style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp, lineHeight = 13.sp),
+                    color = MaterialTheme.colorScheme.onSurface,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                     textAlign = TextAlign.Center,
@@ -127,7 +129,13 @@ internal fun PickStrip(picks: List<Pick>, bySlug: Map<String, Champion>, onOpen:
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
                 GameIcon(c?.icon ?: p.icon, 52.dp)
-                Text(p.name, style = MaterialTheme.typography.labelMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(
+                    p.name,
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
                 p.lane?.let { Text(laneName(it), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
             }
         }

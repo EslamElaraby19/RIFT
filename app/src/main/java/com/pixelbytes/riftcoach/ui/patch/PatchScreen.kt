@@ -81,6 +81,7 @@ private fun Header(latest: PatchPost?, syncedAt: Long, syncing: Boolean, onSync:
             if (version != null) stringResource(R.string.patch_x, version) else stringResource(R.string.patch),
             style = MaterialTheme.typography.headlineSmall,
             fontWeight = FontWeight.Bold,
+            color = MaterialTheme.colorScheme.onBackground,
         )
         Spacer(Modifier.height(2.dp))
         Text(
@@ -111,6 +112,7 @@ private fun PostRow(p: PatchPost, onClick: () -> Unit) {
     Surface(
         shape = shape,
         color = cs.surfaceContainerLow,
+        contentColor = cs.onSurface,
         border = BorderStroke(1.dp, cs.outlineVariant.copy(alpha = 0.55f)),
         modifier = Modifier.fillMaxWidth(),
     ) {
@@ -121,7 +123,14 @@ private fun PostRow(p: PatchPost, onClick: () -> Unit) {
         ) {
             Column(Modifier.weight(1f)) {
                 // Post titles are the official site's English text.
-                Text(p.title, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(
+                    p.title,
+                    style = MaterialTheme.typography.bodyMedium,
+                    fontWeight = FontWeight.SemiBold,
+                    color = cs.onSurface,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
                 Spacer(Modifier.height(2.dp))
                 Text(p.date.take(10), style = MaterialTheme.typography.labelSmall, color = cs.onSurfaceVariant)
             }

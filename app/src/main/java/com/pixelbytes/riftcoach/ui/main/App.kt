@@ -65,6 +65,7 @@ fun App(vm: MainViewModel, onToggleBubble: () -> Unit, onScanImage: () -> Unit) 
     ) {
         Scaffold(
             containerColor = Color.Transparent,
+            contentColor = cs.onBackground,
             topBar = { TopBar { settingsOpen = true } },
             bottomBar = {
                 FloatingNav(Tab.entries.map { NavItem(it, stringResource(it.label), it.icon) }, tab) { tab = it }
